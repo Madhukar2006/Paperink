@@ -1,4 +1,5 @@
 const textInput = document.getElementById("text-input");
+
 const preview = document.getElementById("document-preview");
 const handwritingSelect = document.getElementById("handwriting-style");
 const paperSelect = document.getElementById("paper-style");
