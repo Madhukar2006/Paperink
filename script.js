@@ -19,6 +19,7 @@ textInput.addEventListener("input", () => {
 
 // Change handwriting font
 handwritingSelect.addEventListener("change", () => {
+  preview.style.fontFamily = ""; // clear custom font so preset applies
   preview.classList.remove("indie", "patrick", "caveat", "shadows", "gloria", "architect", "hindiFont");
   preview.classList.add(handwritingSelect.value);
 });
@@ -70,16 +71,27 @@ paperUpload.addEventListener("change", (e) => {
   }
 });
 
-// Export document as PDF
+// Export document as PDF (multi-page: long text is split across A4 pages)
 document.getElementById("export-pdf").addEventListener("click", () => {
   const { jsPDF } = window.jspdf;
   html2canvas(preview).then(canvas => {
-    const imgData = canvas.toDataURL("image/png");
     const pdf = new jsPDF("p", "mm", "a4");
     const pageWidth = pdf.internal.pageSize.getWidth();
-    const imgWidth = pageWidth;
-    const imgHeight = canvas.height * imgWidth / canvas.width;
-    pdf.addImage(imgData, "PNG", 0, 0, imgWidth, imgHeight);
+    const pageHeight = pdf.internal.pageSize.getHeight();
+    const pageCanvasHeight = Math.floor(canvas.width * pageHeight / pageWidth);
+    let rendered = 0;
+    let firstPage = true;
+    while (rendered < canvas.height) {
+      const sliceHeight = Math.min(pageCanvasHeight, canvas.height - rendered);
+      const pageCanvas = document.createElement("canvas");
+      pageCanvas.width = canvas.width;
+      pageCanvas.height = sliceHeight;
+      pageCanvas.getContext("2d").drawImage(canvas, 0, rendered, canvas.width, sliceHeight, 0, 0, canvas.width, sliceHeight);
+      if (!firstPage) pdf.addPage();
+      pdf.addImage(pageCanvas.toDataURL("image/png"), "PNG", 0, 0, pageWidth, sliceHeight * pageWidth / canvas.width);
+      firstPage = false;
+      rendered += sliceHeight;
+    }
     pdf.save("paperink-output.pdf");
   });
 });
@@ -94,19 +106,15 @@ document.getElementById("download-png").addEventListener("click", () => {
   });
 });
 
-// Print document
+// Print document (prints the styled preview, so paper/ink/font carry over)
 document.getElementById("print-doc").addEventListener("click", () => {
-  const printWindow = window.open("", "_blank");
-  printWindow.document.write("<pre style='font-family:" +
-    getComputedStyle(preview).fontFamily +
-    "; font-size:" +
-    getComputedStyle(preview).fontSize +
-    ";'>" +
-    preview.textContent +
-    "</pre>");
-  printWindow.document.close();
-  printWindow.print();
+  const printWindow = window.open("", "_blank"); // open first, popup blockers allow it
+  html2canvas(preview).then(canvas => {
+    const img = printWindow.document.createElement("img");
+    img.src = canvas.toDataURL("image/png");
+    img.style.width = "100%";
+    printWindow.document.body.style.margin = "0";
+    printWindow.document.body.appendChild(img);
+    img.onload = () => { printWindow.focus(); printWindow.print(); };
+  });
 });
-
-
-
