@@ -58,14 +58,10 @@ function restoreState() {
 
 restoreState();
 
-// Update preview text with a smooth fade
+// Update preview instantly while typing (no fade, so it never flickers)
 textInput.addEventListener("input", () => {
-  preview.style.opacity = 0;
-  setTimeout(() => {
-    preview.textContent = textInput.value;
-    preview.style.opacity = 1;
-    saveState();
-  }, 150);
+  preview.textContent = textInput.value;
+  saveState();
 });
 
 // Change handwriting font
