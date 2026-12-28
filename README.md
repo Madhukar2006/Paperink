@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://paperink-4ramcw808-madhukar2006portfolio.vercel.app/">
+  <a href="https://paperink-five.vercel.app/">
     <img src="https://img.shields.io/badge/🚀_Live_Demo-PaperInk-6C5CE7?style=for-the-badge" alt="Live Demo">
   </a>
   <a href="https://github.com/Madhukar2006/PaperInk">
@@ -54,7 +54,7 @@ The project was created with a focus on **simplicity, customization, and a clean
 
 <p align="center">
 
-### 👉 [Open PaperInk](https://paperink-4ramcw808-madhukar2006portfolio.vercel.app/)
+### 👉 [Open PaperInk](https://paperink-five.vercel.app/)
 
 </p>
 
