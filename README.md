@@ -124,4 +124,16 @@ You don't need Node.js, npm, or a backend server to run the basic project.
 ```bash
 git clone https://github.com/Madhukar2006/PaperInk.git
 
---- 
+---
+
+## Run locally
+
+PaperInk is a static site, so no build step or dependencies are needed:
+
+```bash
+git clone https://github.com/Madhukar2006/Paperink.git
+cd Paperink
+python -m http.server 8000
+```
+
+Then open http://localhost:8000 in your browser. Opening `index.html` directly also works, but a local server matches how the deployed site behaves.
