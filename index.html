@@ -29,9 +29,9 @@
   <div class="workspace">
     <div class="editor">
       <h2>Enter Your Text</h2>
-      <textarea id="text-input" placeholder="Type or paste your text..."></textarea>
+      <textarea id="text-input" placeholder="Type or paste your text..." aria-label="Text to convert to handwriting"></textarea>
 
-      <label><strong>Choose Handwriting Style:</strong></label>
+      <label for="handwriting-style"><strong>Choose Handwriting Style:</strong></label>
       <select id="handwriting-style">
         <option value="indie">Indie Flower</option>
         <option value="patrick">Patrick Hand</option>
@@ -42,7 +42,7 @@
         <option value="hindiFont">Hindi Handwriting</option>
       </select>
 
-      <label><strong>Choose Paper Style:</strong></label>
+      <label for="paper-style"><strong>Choose Paper Style:</strong></label>
       <select id="paper-style">
         <option value="plain">Plain</option>
         <option value="lined">Lined</option>
@@ -51,7 +51,7 @@
         <option value="hindi">Hindi Paper</option>
       </select>
 
-      <label><strong>Choose Ink Color:</strong></label>
+      <label for="ink-color"><strong>Choose Ink Color:</strong></label>
       <select id="ink-color">
         <option value="ink-black">Black</option>
         <option value="ink-blue">Blue</option>
@@ -59,7 +59,7 @@
         <option value="ink-green">Green</option>
       </select>
 
-      <label><strong>Choose Font Size:</strong></label>
+      <label for="font-size"><strong>Choose Font Size:</strong></label>
       <select id="font-size">
         <option value="14">14px</option>
         <option value="16">16px</option>
@@ -71,10 +71,10 @@
         <option value="32">32px</option>
       </select>
 
-      <label><strong>Upload Handwriting Font [.ttf]:</strong></label>
+      <label for="font-upload"><strong>Upload Handwriting Font [.ttf]:</strong></label>
       <input type="file" id="font-upload" accept=".ttf">
 
-      <label><strong>Upload Paper Background [.jpg]:</strong></label>
+      <label for="paper-upload"><strong>Upload Paper Background [.jpg]:</strong></label>
       <input type="file" id="paper-upload" accept="image/*">
 
       <div class="export-buttons">
